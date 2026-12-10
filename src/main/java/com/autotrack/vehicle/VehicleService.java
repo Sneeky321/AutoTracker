@@ -2,6 +2,7 @@ package com.autotrack.vehicle;
 
 import com.autotrack.vehicle.dto.VehicleRequestDTO;
 import com.autotrack.vehicle.dto.VehicleResponseDTO;
+import com.autotrack.exception.VehicleNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -47,7 +48,8 @@ public class VehicleService {
     }
 
     public VehicleResponseDTO getVehicleById(Long id){
-        Vehicle vehicle = vehicleRepository.findById(id).orElseThrow();
+        Vehicle vehicle = vehicleRepository.findById(id)
+                .orElseThrow(() -> new VehicleNotFoundException(id));
 
         return mapToDTO(vehicle);
     }
@@ -61,7 +63,8 @@ public class VehicleService {
     }
 
     public VehicleResponseDTO updateVehicle(Long id, VehicleRequestDTO dto){
-        Vehicle vehicle = vehicleRepository.findById(id).orElseThrow();
+        Vehicle vehicle = vehicleRepository.findById(id)
+                .orElseThrow(() -> new VehicleNotFoundException(id));
 
         vehicle.setBrand(dto.getBrand());
         vehicle.setModel(dto.getModel());
@@ -75,7 +78,8 @@ public class VehicleService {
     }
 
     public void deleteVehicle(Long id){
-        Vehicle vehicle = vehicleRepository.findById(id).orElseThrow();
+        Vehicle vehicle = vehicleRepository.findById(id)
+                .orElseThrow(() -> new VehicleNotFoundException(id));
         vehicleRepository.delete(vehicle);
     }
 }
