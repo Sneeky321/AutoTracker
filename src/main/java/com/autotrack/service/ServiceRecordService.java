@@ -43,7 +43,9 @@ public class ServiceRecordService {
         dto.setServiceDate(record.getServiceDate());
         dto.setMileage(record.getMileage());
         dto.setCost(record.getCost());
-        dto.setVehicleId(record.getVehicle().getId());
+        dto.setVehicleId(
+                record.getVehicle() != null ? record.getVehicle().getId() : null
+        );
 
         return dto;
     }
