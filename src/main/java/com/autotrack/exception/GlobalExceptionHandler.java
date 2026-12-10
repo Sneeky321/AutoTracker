@@ -20,4 +20,26 @@ public class GlobalExceptionHandler{
 
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
     }
+
+    @ExceptionHandler(ServiceRecordNotFoundException.class)
+    public ResponseEntity<Map<String, String>> handleServiceRecordNotFound(
+            ServiceRecordNotFoundException exception){
+
+        Map<String, String> response = Map.of(
+                "message", exception.getMessage()
+        );
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+    }
+
+    @ExceptionHandler(MaintenanceReminderNotFound.class)
+    public ResponseEntity<Map<String, String>> handleMaintenanceReminderNotFound(
+            MaintenanceReminderNotFound exception){
+
+        Map<String, String> response = Map.of(
+                "message", exception.getMessage()
+        );
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+    }
 }
