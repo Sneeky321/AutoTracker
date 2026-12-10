@@ -6,8 +6,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class AutoTrackApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(AutoTrackApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(AutoTrackApplication.class, args);
+    }
 
 }
