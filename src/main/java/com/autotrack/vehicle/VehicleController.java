@@ -4,7 +4,6 @@ import com.autotrack.vehicle.dto.VehicleRequestDTO;
 import com.autotrack.vehicle.dto.VehicleResponseDTO;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
