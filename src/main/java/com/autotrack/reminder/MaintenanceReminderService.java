@@ -47,6 +47,7 @@ public class MaintenanceReminderService {
         dto.setVehicleId(
                 reminder.getVehicle() != null ? reminder.getVehicle().getId() : null
         );
+        dto.setRequiredAttention(isDue(reminder));
 
         return dto;
     }

@@ -10,6 +10,7 @@ public class MaintenanceReminderResponseDTO {
     private Integer dueMileage;
     private boolean completed;
     private Long vehicleId;
+    private boolean requiredAttention;
 
     public MaintenanceReminderResponseDTO() {
     }
@@ -68,5 +69,13 @@ public class MaintenanceReminderResponseDTO {
 
     public void setVehicleId(Long vehicleId) {
         this.vehicleId = vehicleId;
+    }
+
+    public boolean isRequiredAttention() {
+        return requiredAttention;
+    }
+
+    public void setRequiredAttention(boolean requiredAttention) {
+        this.requiredAttention = requiredAttention;
     }
 }
