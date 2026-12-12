@@ -2,6 +2,7 @@ package com.autotrack.reminder;
 
 import com.autotrack.reminder.dto.MaintenanceReminderRequestDTO;
 import com.autotrack.reminder.dto.MaintenanceReminderResponseDTO;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -20,6 +21,10 @@ public class MaintenanceReminderController {
         this.maintenanceReminderService = maintenanceReminderService;
     }
 
+    @Operation(
+            summary = "Get all maintenance reminders",
+            description = "Returns a list of all maintenance reminders for a specific vehicle"
+    )
     @GetMapping("/vehicles/{vehicleId}/reminders")
     public ResponseEntity<List<MaintenanceReminderResponseDTO>> getAllMaintenanceReminders(
             @PathVariable Long vehicleId){
@@ -28,6 +33,10 @@ public class MaintenanceReminderController {
         );
     }
 
+    @Operation(
+            summary = "Get a maintenance reminder by ID",
+            description = "Retrieves a maintenance reminder by its ID"
+    )
     @GetMapping("/reminders/{id}")
     public ResponseEntity<MaintenanceReminderResponseDTO> getMaintenanceReminderById(
             @PathVariable Long id){
@@ -36,6 +45,10 @@ public class MaintenanceReminderController {
         );
     }
 
+    @Operation(
+            summary = "Add a new maintenance reminder",
+            description = "Adds a new maintenance reminder for a specific vehicle"
+    )
     @PostMapping("/vehicles/{vehicleId}/reminders")
     public ResponseEntity<MaintenanceReminderResponseDTO> addMaintenanceReminder(
             @Valid @RequestBody MaintenanceReminderRequestDTO dto,
@@ -47,6 +60,10 @@ public class MaintenanceReminderController {
                 .body(maintenanceReminderService.addMaintenanceReminder(dto));
     }
 
+    @Operation(
+            summary = "Update maintenance reminder",
+            description = "Updates the details of an existing maintenance reminder"
+    )
     @PutMapping("/reminders/{id}")
     public ResponseEntity<MaintenanceReminderResponseDTO> updateMaintenanceReminder(
             @Valid @RequestBody MaintenanceReminderRequestDTO dto,
@@ -57,6 +74,10 @@ public class MaintenanceReminderController {
         );
     }
 
+    @Operation(
+            summary = "Delete a maintenance reminder",
+            description = "Deletes a maintenance reminder from the collection"
+    )
     @DeleteMapping("/reminders/{id}")
     public ResponseEntity<Void>  deleteMaintenanceReminder(
             @PathVariable Long id) {

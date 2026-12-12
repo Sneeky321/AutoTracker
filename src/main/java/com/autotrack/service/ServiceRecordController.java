@@ -2,6 +2,7 @@ package com.autotrack.service;
 
 import com.autotrack.service.dto.ServiceRecordRequestDTO;
 import com.autotrack.service.dto.ServiceRecordResponseDTO;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -20,6 +21,10 @@ public class ServiceRecordController {
         this.serviceRecordService = serviceRecordService;
     }
 
+    @Operation(
+            summary = "Get all service records",
+            description = "Returns a list of all service records for a specific vehicle"
+    )
     @GetMapping("/vehicles/{vehicleId}/service-records")
     public ResponseEntity<List<ServiceRecordResponseDTO>> getAllServiceRecords(
             @PathVariable Long vehicleId){
@@ -28,6 +33,10 @@ public class ServiceRecordController {
         );
     }
 
+    @Operation(
+            summary = "Get service record by ID",
+            description = "Retrieves a service record by its ID"
+    )
     @GetMapping("/service-records/{id}")
     public ResponseEntity<ServiceRecordResponseDTO> getServiceRecordById(
             @PathVariable Long id){
@@ -36,6 +45,10 @@ public class ServiceRecordController {
         );
     }
 
+    @Operation(
+            summary = "Add a new service record",
+            description = "Adds a new service record to the collection for a specific vehicle"
+    )
     @PostMapping("/vehicles/{vehicleId}/service-records")
     public ResponseEntity<ServiceRecordResponseDTO> addServiceRecord(
             @PathVariable Long vehicleId,
@@ -47,6 +60,10 @@ public class ServiceRecordController {
                 .body(serviceRecordService.addServiceRecord(dto));
     }
 
+    @Operation(
+            summary = "Update service record",
+            description = "Updates the details of an existing service record"
+    )
     @PutMapping("/service-records/{id}")
     public ResponseEntity<ServiceRecordResponseDTO> updateServiceRecord(
             @PathVariable Long id,
@@ -57,6 +74,10 @@ public class ServiceRecordController {
         );
     }
 
+    @Operation(
+            summary = "Delete service record",
+            description = "Deletes a service record from the collection"
+    )
     @DeleteMapping("/service-records/{id}")
     public ResponseEntity<Void> deleteServiceRecord(
             @PathVariable Long id){

@@ -2,6 +2,7 @@ package com.autotrack.vehicle;
 
 import com.autotrack.vehicle.dto.VehicleRequestDTO;
 import com.autotrack.vehicle.dto.VehicleResponseDTO;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -20,16 +21,28 @@ public class VehicleController {
         this.vehicleService = vehicleService;
     }
 
+    @Operation(
+            summary = "Get all vehicles",
+            description = "Returns a list of all registered vehicles"
+    )
     @GetMapping
     public List<VehicleResponseDTO> getAllVehicles(){
         return vehicleService.getAllVehicles();
     }
 
+    @Operation(
+            summary = "Get vehicle by ID",
+            description = "Retrieves a vehicle by its ID"
+    )
     @GetMapping("/{id}")
     public VehicleResponseDTO getVehicleById(@PathVariable Long id){
         return vehicleService.getVehicleById(id);
     }
 
+    @Operation(
+            summary = "Add a new vehicle",
+            description = "Adds a new vehicle to the collection"
+    )
     @PostMapping
     public ResponseEntity<VehicleResponseDTO> addVehicle(
             @Valid @RequestBody VehicleRequestDTO dto){
@@ -39,6 +52,10 @@ public class VehicleController {
         return ResponseEntity.status(HttpStatus.CREATED).body(savedVehicle);
     }
 
+    @Operation(
+            summary = "Update vehicle",
+            description = "Updates the details of an existing vehicle"
+    )
     @PutMapping("/{id}")
     public VehicleResponseDTO updateVehicle(
             @PathVariable Long id,
@@ -47,6 +64,10 @@ public class VehicleController {
         return vehicleService.updateVehicle(id, dto);
     }
 
+    @Operation(
+            summary = "Delete vehicle",
+            description = "Deletes a vehicle from the collection"
+    )
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteVehicle(@PathVariable Long id){
         vehicleService.deleteVehicle(id);
