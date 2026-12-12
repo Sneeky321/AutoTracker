@@ -3,6 +3,8 @@ package com.autotrack.service;
 import com.autotrack.service.dto.ServiceRecordRequestDTO;
 import com.autotrack.service.dto.ServiceRecordResponseDTO;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -25,6 +27,10 @@ public class ServiceRecordController {
             summary = "Get all service records",
             description = "Returns a list of all service records for a specific vehicle"
     )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Service records retrieved successfully"),
+            @ApiResponse(responseCode = "404", description = "Vehicle not found")
+    })
     @GetMapping("/vehicles/{vehicleId}/service-records")
     public ResponseEntity<List<ServiceRecordResponseDTO>> getAllServiceRecords(
             @PathVariable Long vehicleId){
@@ -37,6 +43,10 @@ public class ServiceRecordController {
             summary = "Get service record by ID",
             description = "Retrieves a service record by its ID"
     )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Service record retrieved successfully"),
+            @ApiResponse(responseCode = "404", description = "Service record not found")
+    })
     @GetMapping("/service-records/{id}")
     public ResponseEntity<ServiceRecordResponseDTO> getServiceRecordById(
             @PathVariable Long id){
@@ -49,6 +59,11 @@ public class ServiceRecordController {
             summary = "Add a new service record",
             description = "Adds a new service record to the collection for a specific vehicle"
     )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Service record added successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid service record data"),
+            @ApiResponse(responseCode = "404", description = "Vehicle not found")
+    })
     @PostMapping("/vehicles/{vehicleId}/service-records")
     public ResponseEntity<ServiceRecordResponseDTO> addServiceRecord(
             @PathVariable Long vehicleId,
@@ -64,6 +79,11 @@ public class ServiceRecordController {
             summary = "Update service record",
             description = "Updates the details of an existing service record"
     )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Service record updated successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid service record data"),
+            @ApiResponse(responseCode = "404", description = "Service record not found")
+    })
     @PutMapping("/service-records/{id}")
     public ResponseEntity<ServiceRecordResponseDTO> updateServiceRecord(
             @PathVariable Long id,
@@ -78,6 +98,10 @@ public class ServiceRecordController {
             summary = "Delete service record",
             description = "Deletes a service record from the collection"
     )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Service record deleted successfully"),
+            @ApiResponse(responseCode = "404", description = "Service record not found")
+    })
     @DeleteMapping("/service-records/{id}")
     public ResponseEntity<Void> deleteServiceRecord(
             @PathVariable Long id){

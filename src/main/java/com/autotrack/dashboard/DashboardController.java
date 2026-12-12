@@ -2,6 +2,7 @@ package com.autotrack.dashboard;
 
 import com.autotrack.dashboard.dto.DashboardResponseDTO;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,6 +23,7 @@ public class DashboardController {
             summary = "Get dashboard statistics",
             description = "Returns an overview of vehicle statistics, service costs and maintenance reminders."
     )
+    @ApiResponse(responseCode = "200", description = "Dashboard statistics retrieved successfully")
     @GetMapping("/dashboard")
     public ResponseEntity<DashboardResponseDTO> getDashboard(){
         return ResponseEntity.ok(
