@@ -2,6 +2,7 @@ package com.autotrack.service;
 
 import com.autotrack.service.dto.ServiceRecordRequestDTO;
 import com.autotrack.service.dto.ServiceRecordResponseDTO;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -11,6 +12,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api")
+@Tag(name = "Service Records", description = "Service record management endpoints")
 public class ServiceRecordController {
     private final ServiceRecordService serviceRecordService;
 

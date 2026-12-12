@@ -2,6 +2,7 @@ package com.autotrack.reminder;
 
 import com.autotrack.reminder.dto.MaintenanceReminderRequestDTO;
 import com.autotrack.reminder.dto.MaintenanceReminderResponseDTO;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -11,6 +12,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api")
+@Tag(name = "Maintenance Reminders", description = "Maintenance reminder management endpoints")
 public class MaintenanceReminderController {
     private final MaintenanceReminderService maintenanceReminderService;
 
