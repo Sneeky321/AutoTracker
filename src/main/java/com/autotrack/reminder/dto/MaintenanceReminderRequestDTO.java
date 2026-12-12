@@ -1,6 +1,8 @@
 package com.autotrack.reminder.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.*;
+import org.springframework.scheduling.annotation.Scheduled;
 
 import java.time.LocalDate;
 
@@ -18,6 +20,7 @@ public class MaintenanceReminderRequestDTO {
     private Integer dueMileage;
 
     @AssertTrue(message = "Due mileage or due date must be provided")
+    @Schema(hidden = true)
     public boolean isDueDateOrDueMileage(){
         return dueDate != null || dueMileage != null;
     }

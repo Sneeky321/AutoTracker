@@ -1,5 +1,6 @@
 package com.autotrack.vehicle.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.*;
 import java.time.Year;
 
@@ -18,6 +19,7 @@ public class VehicleRequestDTO {
     private Integer productionYear;
 
     @AssertTrue(message = "Production year cannot be in the future")
+    @Schema(hidden = true)
     public boolean isProductionYearValid(){
         return productionYear == null || productionYear <= Year.now().getValue();
     }
